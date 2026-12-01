@@ -46,7 +46,7 @@ BOLD="\033[1m"
 
 noxversionapi="https://noxium.yeenrux.dev/api/macstatus.json"
 robloxapi="https://clientsettingscdn.roblox.com/v2/client-version/MacPlayer"
-noxui="https://noxium.yeenrux.dev/builds/noxium.zip"
+nox="https://noxium.yeenrux.dev/builds/noxium.zip"
 
 siliconappPath="/Applications/Roblox.app"
 intelappPath="/Applications/RobloxPlayer.app"
@@ -182,7 +182,7 @@ EOF
 
 installui() {
     # this shit pissed me off for no reason (thank you @seviordev for doing this for me)
-    step "Downloading Noxium UI..."
+    step "Downloading Noxium..."
 
     if [ -e "/Applications/Noxium.app" ]; then
         sudo rm -rf "/Applications/Noxium.app" 2>/dev/null
@@ -190,10 +190,10 @@ installui() {
 
     zip_name="./NoxiumUI.zip"
 
-    total=$(curl -sI "$noxui" | grep -i Content-Length | awk '{print $2}' | tr -d '\r')
+    total=$(curl -sI "$nox" | grep -i Content-Length | awk '{print $2}' | tr -d '\r')
     [ -z "$total" ] && total=1
 
-    curl -fsSL "$noxui" -o "$zip_name" >/dev/null 2>&1 &
+    curl -fsSL "$nox" -o "$zip_name" >/dev/null 2>&1 &
     pid=$!
 
     while kill -0 "$pid" 2>/dev/null; do
